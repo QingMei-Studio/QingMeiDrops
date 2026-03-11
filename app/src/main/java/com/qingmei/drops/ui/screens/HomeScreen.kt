@@ -54,7 +54,7 @@ fun HomeScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onNavigateToInput,
-                containerColor = Color(0xFFFFF9C4).copy(alpha = 0.9f), // Days 同款淡黄
+                containerColor = Color(0xFFFFF9C4), // Days 同款淡黄
                 shape = RoundedCornerShape(18.dp), // 这里的圆角更有设计感
                 elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 2.dp)
             ) {
@@ -159,7 +159,7 @@ fun DropCard(drop: DropItem) {
                 text = drop.content,
                 fontSize = 12.sp,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                color = Color.DarkGray.copy(alpha = 0.8f),
                 lineHeight = 18.sp // 增加行高，让长文段更易读
             )
         } else {
