@@ -153,8 +153,14 @@ fun DropInputScreen(
             if (existingDrop != null && existingDrop.aiTitle.isNotBlank()) {
                 Spacer(modifier = Modifier.height(16.dp)) // 给顶部留一点呼吸感
 
+                // 👉 1. 在这里处理一下 AI 传过来的字符串
+                val formattedTitle = existingDrop.aiTitle
+                    .replace("\r\n", " · ") // 兼容 Windows 风格换行
+                    .replace("\n", " · ")   // 替换常规换行符为点
+                    .trim(' ', '·')         // 去掉开头和结尾可能多余的空格或点
+
                 Text(
-                    text = "「 ${existingDrop.aiTitle} 」",
+                    text = "「 $formattedTitle 」",
                     fontSize = 26.sp, // 书法体可以再稍微放大一点点
                     fontFamily = cangkaiFont, // 使用你导入的苍楷体
                     color = Color(0xFF4E342E).copy(alpha = 0.85f), // 类似干枯墨水的深褐色
